@@ -47,6 +47,7 @@ The core (`js/engine.js`) and the UI (`js/ui.js`) need no change. Ideas: table t
 - `js/ui.js`: 7-segment rendering, controls, help and settings
 - `js/i18n.js`: UI strings
 - `tests/`: shared checks and Node runner
+- `CLAUDE.md`: short guide for contributors and AI assistants (commands, layout, conventions)
 
 ## GitLab Pages
 
