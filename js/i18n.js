@@ -2,6 +2,7 @@
 (function (root) {
   var strings = {
     it: {
+      langName: 'Italiano',
       home: 'LOCALI', away: 'OSPITI', sets: 'SET', points: 'PUNTI',
       undo: 'Annulla', redo: 'Ripeti', swap: 'Scambia lati', fullscreen: 'Schermo intero',
       newMatch: 'Nuova partita', help: 'Aiuto', settings: 'Impostazioni', close: 'Chiudi', apply: 'Applica e riparti',
@@ -19,6 +20,7 @@
       cfgDecidingPoints: 'Punti set decisivo', cfgTimeouts: 'Time-out per set'
     },
     en: {
+      langName: 'English',
       home: 'HOME', away: 'AWAY', sets: 'SETS', points: 'POINTS',
       undo: 'Undo', redo: 'Redo', swap: 'Swap sides', fullscreen: 'Fullscreen',
       newMatch: 'New match', help: 'Help', settings: 'Settings', close: 'Close', apply: 'Apply and restart',
@@ -37,8 +39,14 @@
     }
   };
   var current = 'it';
+  function detect() {
+    var n = (typeof navigator !== 'undefined' && (navigator.language || '')).slice(0, 2).toLowerCase();
+    return strings[n] ? n : 'it';
+  }
   var api = {
-    languages: Object.keys(strings),
+    languages: Object.keys(strings), _strings: strings,
+    detect: detect,
+    name: function (l) { return (strings[l] && strings[l].langName) || l; },
     get: function () { return current; },
     set: function (l) { if (strings[l]) current = l; },
     t: function (k) { return (strings[current] && strings[current][k]) || strings.en[k] || k; }

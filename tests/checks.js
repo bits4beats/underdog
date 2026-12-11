@@ -111,6 +111,11 @@
       e.dispatch({ type: 'point', team: 1, value: 2 }); eq(e.view().teams[1].main, 2);
       e.undo(); eq(e.view().teams[1].main, 0);
       e.setSport('volleyball'); eq(e.sportId(), 'volleyball');
+    } },
+    { name: 'every language has the same keys as English', fn: function () {
+      var I = (typeof module === 'object' && module.exports) ? require('../js/i18n.js') : window.I18n;
+      var ref = Object.keys(I._strings.en).sort();
+      I.languages.forEach(function (l) { eq(Object.keys(I._strings[l]).sort(), ref, l); });
     } }
   ];
   return checks;

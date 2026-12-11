@@ -2,7 +2,7 @@
 (function () {
   var S = window.Scoreboard, T = function (k) { return window.I18n.t(k); };
   var LANG_KEY = 'scoreboard.lang';
-  try { window.I18n.set(localStorage.getItem(LANG_KEY) || 'it'); } catch (e) { /* ignore */ }
+  try { window.I18n.set(localStorage.getItem(LANG_KEY) || window.I18n.detect()); } catch (e) { /* ignore */ }
 
   var THEME_KEY = 'scoreboard.theme', THEMES = ['red', 'green', 'amber', 'cyan', 'white'];
   function applyTheme(t) { document.documentElement.setAttribute('data-theme', THEMES.indexOf(t) >= 0 ? t : 'red'); }
@@ -145,7 +145,7 @@
       html += '<label>' + esc(T('sport')) + '<select name="__sport">' + Object.keys(S.sports).map(function (id) {
         return '<option value="' + id + '"' + (id === sp.id ? ' selected' : '') + '>' + esc(S.sports[id].name) + '</option>'; }).join('') + '</select></label>';
       html += '<label>' + esc(T('language')) + '<select name="__lang">' + window.I18n.languages.map(function (l) {
-        return '<option' + (l === window.I18n.get() ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></label>';
+        return '<option' + (l === window.I18n.get() ? ' selected' : '') + ' value="' + l + '">' + esc(window.I18n.name(l)) + '</option>'; }).join('') + '</select></label>';
       html += '<label>' + esc(T('theme')) + '<select name="__theme">' + THEMES.map(function (t) {
         return '<option value="' + t + '"' + (t === currentTheme() ? ' selected' : '') + '>' + esc(T('theme' + t.charAt(0).toUpperCase() + t.slice(1))) + '</option>'; }).join('') + '</select></label>';
       sp.configFields.forEach(function (f) {
