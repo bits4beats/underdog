@@ -4,6 +4,11 @@
   var LANG_KEY = 'scoreboard.lang';
   try { window.I18n.set(localStorage.getItem(LANG_KEY) || 'it'); } catch (e) { /* ignore */ }
 
+  var THEME_KEY = 'scoreboard.theme', THEMES = ['red', 'green', 'amber', 'cyan', 'white'];
+  function applyTheme(t) { document.documentElement.setAttribute('data-theme', THEMES.indexOf(t) >= 0 ? t : 'red'); }
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'red'; }
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { applyTheme('red'); }
+
   var engine = S.createEngine({ sportId: 'volleyball', storage: safeStorage() });
   function safeStorage() { try { return window.localStorage || S.memoryStorage(); } catch (e) { return S.memoryStorage(); } }
 
@@ -141,6 +146,8 @@
         return '<option value="' + id + '"' + (id === sp.id ? ' selected' : '') + '>' + esc(S.sports[id].name) + '</option>'; }).join('') + '</select></label>';
       html += '<label>' + esc(T('language')) + '<select name="__lang">' + window.I18n.languages.map(function (l) {
         return '<option' + (l === window.I18n.get() ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></label>';
+      html += '<label>' + esc(T('theme')) + '<select name="__theme">' + THEMES.map(function (t) {
+        return '<option value="' + t + '"' + (t === currentTheme() ? ' selected' : '') + '>' + esc(T('theme' + t.charAt(0).toUpperCase() + t.slice(1))) + '</option>'; }).join('') + '</select></label>';
       sp.configFields.forEach(function (f) {
         html += '<label>' + esc(T(f.label));
         if (f.type === 'select') html += '<select name="' + f.key + '">' + f.options.map(function (o) { return '<option' + (o === cfg[f.key] ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
@@ -158,6 +165,8 @@
       var fd = new FormData(form), sp = engine.sport();
       window.I18n.set(fd.get('__lang'));
       try { localStorage.setItem(LANG_KEY, fd.get('__lang')); } catch (x) { /* ignore */ }
+      applyTheme(fd.get('__theme'));
+      try { localStorage.setItem(THEME_KEY, currentTheme()); } catch (x) { /* ignore */ }
       if (fd.get('__sport') !== sp.id) { engine.setSport(fd.get('__sport')); }
       else {
         var next = JSON.parse(JSON.stringify(engine.config()));

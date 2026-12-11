@@ -6,6 +6,10 @@
 <title>Scoreboard</title>
 <style>
   :root { --red: #ff1a1a; --dim: #2a0505; }
+  :root[data-theme="green"] { --red: #19ff3c; --dim: #052a0b; }
+  :root[data-theme="amber"] { --red: #ffb000; --dim: #2a1d00; }
+  :root[data-theme="cyan"] { --red: #19e6ff; --dim: #052429; }
+  :root[data-theme="white"] { --red: #f5f5f5; --dim: #262626; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; color: var(--red); font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
   body { display: flex; flex-direction: column; }
@@ -23,8 +27,8 @@
   .name { border: 0; font-size: clamp(16px, 5vh, 56px); letter-spacing: .15em; text-shadow: 0 0 8px var(--red); max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .serve { width: 2.2vh; height: 2.2vh; border-radius: 50%; border: 1px solid var(--dim); }
   .serve.on { background: var(--red); border-color: var(--red); box-shadow: 0 0 10px var(--red); }
-  .main { border: 0; width: 100%; height: 48vh; padding: 0; }
-  .secondary { display: flex; align-items: center; gap: 1.5vw; height: 12vh; margin-top: 1vh; }
+  .main { border: 0; width: 100%; height: 56vh; padding: 0; }
+  .secondary { display: flex; align-items: center; gap: 1.5vw; height: 14vh; margin-top: 1vh; }
   .secondary svg { height: 100%; width: auto; }
   .label { font-size: clamp(12px, 3vh, 28px); letter-spacing: .2em; opacity: .8; }
   .row { display: flex; align-items: center; gap: 1vw; margin-top: 1vh; }
@@ -33,11 +37,12 @@
   .dot { width: 1.6vh; height: 1.6vh; border-radius: 50%; border: 1px solid var(--red); }
   .dot.full { background: var(--red); box-shadow: 0 0 6px var(--red); }
 
-  #status { text-align: center; min-height: 6vh; padding: 0 2vw; }
+  #status { text-align: center; min-height: 4vh; padding: 0 2vw; }
   #history { font-size: clamp(14px, 3.4vh, 32px); letter-spacing: .1em; opacity: .85; }
   #notice { font-size: clamp(14px, 3.4vh, 32px); letter-spacing: .2em; min-height: 1.3em; text-shadow: 0 0 8px var(--red); }
   #notice.win { font-size: clamp(20px, 6vh, 64px); }
-  #bar { display: flex; flex-wrap: wrap; gap: 1vw; justify-content: center; padding: 1vh 2vw 1.5vh; }
+  #bar { display: flex; flex-wrap: wrap; gap: 1vw; justify-content: center; padding: .4vh 2vw .6vh; }
+  #bar .small { padding: .15em .6em; font-size: clamp(10px, 1.7vh, 14px); opacity: .75; }
 
   #panel { display: none; position: fixed; inset: 0; background: #000; padding: 4vh 6vw; overflow: auto; z-index: 10; }
   #panel.open { display: block; }
@@ -51,7 +56,7 @@
 
   @media (orientation: portrait) {
     #teams { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 0; }
-    .name-row { height: 5vh; } .main { height: 24vh; } .secondary { height: 6vh; }
+    .name-row { height: 5vh; } .main { height: 28vh; } .secondary { height: 7vh; }
   }
 </style>
 </head>
