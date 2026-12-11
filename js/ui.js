@@ -5,7 +5,24 @@
   try { window.I18n.set(localStorage.getItem(LANG_KEY) || window.I18n.detect()); } catch (e) { /* ignore */ }
 
   var THEME_KEY = 'scoreboard.theme', THEMES = ['red', 'green', 'amber', 'cyan', 'white'];
-  function applyTheme(t) { document.documentElement.setAttribute('data-theme', THEMES.indexOf(t) >= 0 ? t : 'red'); }
+  var THEME_COLORS = { red: ['#ff1a1a', '#2a0505'], green: ['#19ff3c', '#052a0b'], amber: ['#ffb000', '#2a1d00'], cyan: ['#19e6ff', '#052429'], white: ['#f5f5f5', '#262626'] };
+  // Favicon: a black tile with a 7-segment "8" (lit) in the theme color, drawn as an inline SVG.
+  function setFavicon(t) {
+    var c = THEME_COLORS[t], link = document.getElementById('favicon');
+    if (!c) return;
+    if (!link) { link = document.createElement('link'); link.id = 'favicon'; link.rel = 'icon'; document.head.appendChild(link); }
+    var seg = function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + c[0] + '"/>'; };
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#000"/>' +
+      seg(20, 8, 24, 7) + seg(20, 28, 24, 7) + seg(20, 49, 24, 7) +
+      seg(12, 14, 7, 15) + seg(45, 14, 7, 15) + seg(12, 35, 7, 15) + seg(45, 35, 7, 15) + '</svg>';
+    link.type = 'image/svg+xml';
+    link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+  function applyTheme(t) {
+    t = THEMES.indexOf(t) >= 0 ? t : 'red';
+    document.documentElement.setAttribute('data-theme', t);
+    setFavicon(t);
+  }
   function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'red'; }
   try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { applyTheme('red'); }
 

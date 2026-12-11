@@ -6,7 +6,7 @@ A browser scoreboard with a digital look (black background, bright red 7-segment
 
 Open `index.html` in a browser (also works from `file://`), or publish it with GitLab Pages (see below). Best used in landscape on a tablet or a laptop; press `F` for fullscreen.
 
-The big digits are the current set points; the medium digits are the sets won; the small line shows finished sets. Tap/click a big score to add 1 point. Click a team name to rename it. UI language (Italian default with browser detection, English; add a language by adding one block to `js/i18n.js`), display color (red default, green, amber, cyan, white; changing it does not reset the match) and match rules are in **Settings**.
+The big digits are the current set points; the medium digits are the sets won; the small line shows finished sets. Tap/click a big score to add 1 point. Click a team name to rename it. UI language (Italian default with browser detection, English; add a language by adding one block to `js/i18n.js`), display color (red default, green, amber, cyan, white; the browser tab icon follows the color; changing it does not reset the match) and match rules are in **Settings**.
 
 ## Shortcuts
 
