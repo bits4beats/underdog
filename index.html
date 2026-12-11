@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Scoreboard</title>
+<link id="favicon" rel="icon" href="data:,">
+<style>
+  :root { --red: #ff1a1a; --dim: #2a0505; }
+  :root[data-theme="green"] { --red: #19ff3c; --dim: #052a0b; }
+  :root[data-theme="amber"] { --red: #ffb000; --dim: #2a1d00; }
+  :root[data-theme="cyan"] { --red: #19e6ff; --dim: #052429; }
+  :root[data-theme="white"] { --red: #f5f5f5; --dim: #262626; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--red); font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  button, select, input { font: inherit; color: var(--red); background: #000; border: 1px solid var(--red); border-radius: 4px; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .35; cursor: default; }
+  button:focus-visible { outline: 2px solid #fff; }
+  svg .on { fill: var(--red); filter: drop-shadow(0 0 3px var(--red)); }
+  svg .off { fill: var(--dim); }
+  svg { display: block; height: 100%; width: auto; max-width: 100%; margin: 0 auto; }
+
+  #teams { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; padding: .5vh 2vw; min-height: 0; }
+  .team { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; }
+  .name-row { display: flex; align-items: center; gap: 1vw; height: 6vh; }
+  .name { border: 0; font-size: clamp(16px, 4vh, 48px); letter-spacing: .15em; text-shadow: 0 0 8px var(--red); max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .serve { width: 2.2vh; height: 2.2vh; border-radius: 50%; border: 1px solid var(--dim); }
+  .serve.on { background: var(--red); border-color: var(--red); box-shadow: 0 0 10px var(--red); }
+  .main { border: 0; width: 100%; height: 64vh; padding: 0; }
+  .secondary { display: flex; align-items: center; gap: 1.5vw; height: 11vh; margin-top: .5vh; }
+  .secondary svg { height: 100%; width: auto; }
+  .label { font-size: clamp(12px, 3vh, 28px); letter-spacing: .2em; opacity: .8; }
+  .row { display: flex; align-items: center; gap: 1vw; margin-top: .5vh; }
+  .small { padding: .5em 1em; font-size: clamp(12px, 2.4vh, 20px); }
+  .dots { display: flex; gap: .6em; }
+  .dot { width: 1.6vh; height: 1.6vh; border-radius: 50%; border: 1px solid var(--red); }
+  .dot.full { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+  #status { text-align: center; min-height: 4vh; padding: 0 2vw; }
+  #history { font-size: clamp(14px, 3.4vh, 32px); letter-spacing: .1em; opacity: .85; }
+  #notice { font-size: clamp(14px, 3.4vh, 32px); letter-spacing: .2em; min-height: 1.3em; text-shadow: 0 0 8px var(--red); }
+  #notice.win { font-size: clamp(20px, 6vh, 64px); }
+  #bar { display: flex; flex-wrap: wrap; gap: 1vw; justify-content: center; padding: .4vh 2vw .6vh; }
+  #bar .small { padding: .15em .6em; font-size: clamp(10px, 1.7vh, 14px); opacity: .75; }
+
+  #panel { display: none; position: fixed; inset: 0; background: #000; padding: 4vh 6vw; overflow: auto; z-index: 10; }
+  #panel.open { display: block; }
+  #panel h2 { letter-spacing: .2em; }
+  #panel dl { display: grid; grid-template-columns: max-content 1fr; gap: .6em 2em; font-size: 1.2em; }
+  #panel dt { font-weight: bold; }
+  #panel dd { margin: 0; }
+  #panel label { display: flex; justify-content: space-between; gap: 2em; max-width: 30em; margin: .8em 0; }
+  #panel input, #panel select { padding: .3em; }
+  #selftest { position: fixed; bottom: 0; left: 0; right: 0; max-height: 40vh; overflow: auto; margin: 0; background: #000; border-top: 1px solid var(--red); padding: 1em; font-size: 12px; z-index: 20; }
+
+  @media (orientation: portrait) {
+    #teams { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 0; }
+    .name-row { height: 5vh; } .main { height: 28vh; } .secondary { height: 7vh; }
+  }
+</style>
+</head>
+<body>
+  <main id="teams"></main>
+  <div id="status"><div id="history"></div><div id="notice"></div></div>
+  <nav id="bar">
+    <button id="undo" class="small"></button>
+    <button id="redo" class="small"></button>
+    <button id="swap" class="small"></button>
+    <button id="full" class="small"></button>
+    <button id="new" class="small"></button>
+    <button id="settingsBtn" class="small"></button>
+    <button id="helpBtn" class="small"></button>
+    <span id="sportLabel" hidden></span>
+  </nav>
+  <aside id="panel" role="dialog"></aside>
+
+  <script src="js/engine.js"></script>
+  <script src="js/sports/volleyball.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
