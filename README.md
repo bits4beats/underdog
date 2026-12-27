@@ -1,10 +1,12 @@
 # Underdog: online scoreboard
 
+<img src="icon.svg" alt="" width="96">
+
 A browser scoreboard with a digital look (black background, bright red 7-segment digits). No server, no build, no dependencies. State is saved in the browser (`localStorage`), so a reload or a closed tab loses nothing. Volleyball is the first sport; the core is sport-independent.
 
 ## Use it
 
-Open `index.html` in a browser (also works from `file://`), or publish it with GitLab Pages (see below). Best used in landscape on a tablet or a laptop; press `F` for fullscreen.
+Open `index.html` in a browser (also works from `file://`), or use it online at <https://bits4beats.github.io/underdog/>. Best used in landscape on a tablet or a laptop; press `F` for fullscreen.
 
 The big digits are the current set points; the medium digits are the sets won; the small line shows finished sets. Tap/click a big score to add 1 point. Click a team name to rename it. UI language (Italian default with browser detection, English; add a language by adding one block to `js/i18n.js`), display color (red default, green, amber, cyan, white; the browser tab icon follows the color; changing it does not reset the match) and match rules are in **Settings**.
 
@@ -47,8 +49,13 @@ The core (`js/engine.js`) and the UI (`js/ui.js`) need no change. Ideas: table t
 - `js/ui.js`: 7-segment rendering, controls, help and settings
 - `js/i18n.js`: UI strings
 - `tests/`: shared checks and Node runner
+- `icon.svg`: the project icon (red version of the favicon)
 - `CLAUDE.md`: short guide for contributors and AI assistants (commands, layout, conventions)
 
-## GitLab Pages
+## GitHub Pages
 
-`.gitlab-ci.yml` publishes `index.html` and `js/` from the default branch. The page is then at the Pages URL of the project.
+GitHub Pages publishes the default branch, so every push to `main` updates <https://bits4beats.github.io/underdog/>.
+
+## License
+
+[MIT](LICENSE)
